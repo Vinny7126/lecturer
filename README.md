@@ -19,14 +19,19 @@ An adaptive university course lecturer skill for **Google Antigravity** combinin
 
 ## Installation
 
-1. Clone this repository into your Antigravity global skills directory (or a course workspace's `.agents/skills/` folder):
+1. Clone this repository into your agent's global skills directory (or a course workspace's `.agents/skills/` folder):
 
    ```bash
-   # Windows (PowerShell)
+   # Antigravity — Windows (PowerShell)
    git clone https://github.com/<your-username>/lecturer.git "$HOME\.gemini\config\skills\lecturer"
 
-   # macOS / Linux
+   # Antigravity — macOS / Linux
    git clone https://github.com/<your-username>/lecturer.git ~/.gemini/config/skills/lecturer
+
+   # Claude Code / Codex (cross-platform)
+   git clone https://github.com/<your-username>/lecturer.git ~/.claude/skills/lecturer
+   # or:
+   git clone https://github.com/<your-username>/lecturer.git ~/.agents/skills/lecturer
    ```
 
 2. Install Python dependencies for PDF figure cropping and PPTX image extraction:

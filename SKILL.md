@@ -144,3 +144,13 @@ Before teaching a new chapter or major module (unless the user explicitly asks t
 - **Trigger:** Selectable directly from the Step 0 Session Mode Picker, or whenever the user explicitly asks to quickly review or cram any arbitrary chapter/topic out of order (e.g., `"ôn nhanh chương X"`, `"quick review ch.Y"`, `"lướt nhanh phần Z"`).
 - **Strictly Stateless & Gate-Free:** Skip Step 0 onboarding, skip auto-classification/file moving, skip the `> 3`-day Retention Check, skip Diagnostic Probe (`Measure`), and skip the `>= 70%` Mastery Gate quiz by default. Still strictly obey the **Do-Not-Touch Rule** (`BTL/`, `Project/`, etc.), and do **NOT** write to `Antigravity/study_progress.md` or `Antigravity/knowledge_graph.json`. Remind the user once that quick review does not count toward mastery progress until completed in Normal Study mode.
 - **Fast Cadence:** Silently read `Knowledge Spine Mode` if `Antigravity/study_progress.md` exists (otherwise ask once only if needed or default to `Slides/` outline + book clarification), then deliver a high-yield synthesis, key formula table with units/conditions, and rapid worked examples or targeted drill questions (verifying STEM math with `code-mode` `py_exec`).
+
+## Platform Fallbacks (Cross-Agent Compatibility)
+
+This skill is designed for Antigravity, but works across **Claude Code**, **OpenAI Codex**, and other Agent Skills-compatible tools by applying these automatic fallbacks when a native tool is unavailable:
+- **No `ask_question` tool:** Present the Step 0.1 Intent Launcher or onboarding choices as a clean numbered Markdown list and wait for the user's reply.
+- **No `agy-fast` (`batch_search`, `quick_outline`, `read_slices`):** Use the host agent's native file/search tools (`Glob`/`Grep`/`Read` in Claude Code, `rg`/shell in Codex) while strictly preserving the `Ignored Folders` exclusion list.
+- **No `code-mode` (`py_exec`):** Run `python` / `python3` via the host shell/terminal tool (`python -c "..."`) to verify all STEM calculations and inspect JSON files.
+- **No `generative_ui` (`<agent-embed>`):** Do not emit `<agent-embed>` tags; fall back to inline cropped figures (`pdf_helper.py`), Mermaid diagrams, or structured Markdown tables/steps.
+- **No `markitdown` / `pubchem-database` / `rdkit-general`:** Extract `.pptx` images with `pdf_helper.py pptx-images`, parse Office/text files via Python if needed, and use LaTeX/text equations or standard depictions.
+- **Script Discovery:** Resolve `./scripts/graph_helper.py` and `./scripts/pdf_helper.py` from the active skill root (`~/.gemini/config/skills/lecturer/`, `~/.claude/skills/lecturer/`, `~/.agents/skills/lecturer/`, or `.agents/skills/lecturer/`).
