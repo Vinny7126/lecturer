@@ -23,15 +23,15 @@ An adaptive university course lecturer skill for **Google Antigravity** combinin
 
    ```bash
    # Antigravity — Windows (PowerShell)
-   git clone https://github.com/<your-username>/lecturer.git "$HOME\.gemini\config\skills\lecturer"
+   git clone https://github.com/Vinny7126/lecturer.git "$HOME\.gemini\config\skills\lecturer"
 
    # Antigravity — macOS / Linux
-   git clone https://github.com/<your-username>/lecturer.git ~/.gemini/config/skills/lecturer
+   git clone https://github.com/Vinny7126/lecturer.git ~/.gemini/config/skills/lecturer
 
    # Claude Code / Codex (cross-platform)
-   git clone https://github.com/<your-username>/lecturer.git ~/.claude/skills/lecturer
+   git clone https://github.com/Vinny7126/lecturer.git ~/.claude/skills/lecturer
    # or:
-   git clone https://github.com/<your-username>/lecturer.git ~/.agents/skills/lecturer
+   git clone https://github.com/Vinny7126/lecturer.git ~/.agents/skills/lecturer
    ```
 
 2. Install Python dependencies for PDF figure cropping and PPTX image extraction:
@@ -57,11 +57,31 @@ Or invoke a specific mode directly:
 
 ---
 
+## Recommended Models (Speed & Quota Hygiene)
+
+- **Regular Study, Quick Review, Quizzes & Exercises:** Use a **Flash** or **Medium** model (e.g., Gemini Flash / Hydrogen Medium). STEM calculations are verified deterministically via Python (`py_exec`), so heavy reasoning models (e.g., Carbon High / Pro) are unnecessary for everyday lessons and burn quota faster.
+- **When to use High / Pro models:** Only when tackling difficult exam problems, multi-step mathematical/theoretical proofs, or running initial `book-to-skill` extraction on dense textbooks.
+
+---
+
+## Using with Web AI (ChatGPT, Claude.ai, DeepSeek, Gemini App)
+
+If you are not using a coding agent (Antigravity / Claude Code / Codex), use the standalone prompt in [`PROMPT_FOR_CHAT_AI.md`](./PROMPT_FOR_CHAT_AI.md):
+
+- **ChatGPT (Custom GPT / Projects):** Paste `PROMPT_FOR_CHAT_AI.md` into **Instructions** and upload your `Slides` / `Books` / `Exercises` PDFs to **Knowledge**.
+- **Claude.ai (Projects):** Paste `PROMPT_FOR_CHAT_AI.md` into **Project Instructions** and attach your course PDFs to **Project Knowledge**.
+- **Gemini App (Gems):** Create a new **Gem**, paste `PROMPT_FOR_CHAT_AI.md` into **Instructions**, and upload your course files.
+- **DeepSeek / Standard Chat:** Paste `PROMPT_FOR_CHAT_AI.md` as your **first message** alongside your uploaded course PDFs. Save the `[PROGRESS SNAPSHOT]` block printed at the end of a module to resume in a new chat.
+
+---
+
 ## Repository Structure
 
 ```text
 lecturer/
-├── SKILL.md                         # Skill definition & execution workflow
+├── SKILL.md                         # Skill definition & execution workflow (Agentic tools)
+├── PROMPT_FOR_CHAT_AI.md            # Standalone prompt for ChatGPT, Claude, DeepSeek, Gemini App
+├── README.md                        # Setup & usage guide
 ├── references/
 │   └── learnharness-pedagogy.md     # Pedagogical templates, schemas & rules
 ├── scripts/
